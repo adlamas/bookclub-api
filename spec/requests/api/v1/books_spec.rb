@@ -12,7 +12,7 @@ RSpec.describe "Api::V1::Books", type: :request do
       expect(response.media_type).to eq("application/json")
 
       json = JSON.parse(response.body)
-      expect(json.map { |book| book["id"] }).to eq([newer.id, older.id])
+      expect(json.map { |book| book["id"] }).to eq([ newer.id, older.id ])
       expect(json.first).to include(
         "title" => "Newer",
         "format" => "audiobook",
